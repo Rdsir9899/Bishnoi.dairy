@@ -122,7 +122,7 @@ db.dene.forEach((x,i)=>{if(!x.code||x.code=='undefined'||x.code=='-'){x.code=Str
 if(_fix)localStorage.setItem('dairy4',JSON.stringify(db));
 function getCode(name){let all=[...db.lene,...db.dene];let f=all.find(x=>x.n==name);if(!f||!f.code||f.code=='undefined'||f.code=='-')return '-';return f.code}
 function save(){localStorage.setItem('dairy4',JSON.stringify(db));render()}
-function delCust(type,i){let name=db[type][i].n;if(!confirm(name+' को डिलीट करें?'))return;db[type].splice(i,1);save();toast('डिलीट हो गया')}
+function delCust(type,i){db[type].splice(i,1);save();toast('डिलीट हो गया')}
 function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;save();toast('बेस रेट सेव हो गया!')}
 function setCircle(a,b){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');let f=`${y}-${m}-${String(a).padStart(2,'0')}`;let last=new Date(y,now.getMonth()+1,0).getDate();let t=`${y}-${m}-${String(Math.min(b,last)).padStart(2,'0')}`;document.getElementById('fromDate').value=f;document.getElementById('toDate').value=t;render()}
 function setBottom(p){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(p=='home')document.getElementById('b1').classList.add('on');if(p=='beche')document.getElementById('b2').classList.add('on');if(p=='grahak')document.getElementById('b3').classList.add('on');if(p=='lekha')document.getElementById('b4').classList.add('on');if(p=='settings')document.getElementById('b5').classList.add('on')}
