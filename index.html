@@ -26,6 +26,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .slip p{margin:4px 0;text-align:left;font-size:14px}
 .slip .c{text-align:center}
 #toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#0f9d58;color:#fff;padding:10px 18px;border-radius:20px;font-weight:700;z-index:999;display:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.contactBox{background:#fff;border-radius:14px;padding:14px;margin-top:14px;border:1px solid #eee}.contactBox h3{color:#2c6a8a;margin:0 0 10px;font-size:19px;font-weight:600}.contactBox p{font-size:14px;line-height:1.5;margin:8px 0;color:#333}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-top:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}.gallery img{min-width:88%;height:200px;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.galleryHint{text-align:center;font-size:12px;color:#888;margin:4px 0 0}
 </style></head><body>
 <div id="toast"></div>
 
@@ -66,10 +69,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div id="lekha" class="hidden card"><h3>📒 लेखा</h3><div class="total" id="lekhaTotal"></div><div id="lekhaList"></div><button class="o" onclick="printReport('lekhaList','लेखा रिपोर्ट')">📄 सिर्फ इसका PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
 
 <div id="settings" class="hidden card"><h3>⚙️ सेटिंग्स</h3>
-<label>डेयरी का नाम</label><input id="setName" value="बिश्नोई डेयरी मिल्क">
-<label>मोबाइल नंबर</label><input id="setPhone" value="9414942091">
 <label>बेस रेट (फैट 3.0, SNF 8.0 पर)</label><input id="setBase" type="number" value="37">
-<button class="g" onclick="saveSettings()">✅ सेटिंग्स सेव करो</button>
+<button class="g" onclick="saveSettings()">✅ बेस रेट सेव करो</button>
+<h3>📸 हमारी डेयरी</h3>
+<div class="gallery">
+<img src="dairy1.jpg" onerror="this.style.display='none'">
+<img src="dairy2.jpg" onerror="this.style.display='none'">
+<img src="dairy3.jpg" onerror="this.style.display='none'">
+<img src="dairy4.jpg" onerror="this.style.display='none'">
+<img src="dairy5.jpg" onerror="this.style.display='none'">
+<img src="dairy6.jpg" onerror="this.style.display='none'">
+</div>
+<p class="galleryHint">◀️ Swipe करके Photo देखो ▶️</p>
+<div class="contactBox">
+<h3>Contact Us</h3>
+<p>🏠 Sakhi Mahila Dairy, Khindasar-A, 334302</p>
+<p>📞 <a href="tel:01442330332" style="text-decoration:none;color:#333">0144 233 0332</a></p>
+<p>✉️ <a href="mailto:info@sakhimilk.com" style="text-decoration:none;color:#333">info@sakhimilk.com</a></p>
+</div>
 <button onclick="goHome()">⬅️ वापस</button></div>
 
 <div id="rateChart" class="hidden card"><h3>📈 रेट चार्ट - SNF 8.6 तक</h3><p>फैट 5.5, SNF 8.6 = ₹49.40</p><div id="chartBox"></div><button class="o" onclick="printReport('chartBox','रेट चार्ट')">📄 रेट चार्ट का PDF</button><button onclick="goHome()">⬅️ वापस</button></div>
@@ -107,7 +124,7 @@ if(_fix)localStorage.setItem('dairy4',JSON.stringify(db));
 function getCode(name){let all=[...db.lene,...db.dene];let f=all.find(x=>x.n==name);if(!f||!f.code||f.code=='undefined'||f.code=='-')return '-';return f.code}
 function save(){localStorage.setItem('dairy4',JSON.stringify(db));render()}
 function delCust(type,i){let name=db[type][i].n;if(!confirm(name+' को डिलीट करें?'))return;db[type].splice(i,1);save();toast('डिलीट हो गया')}
-function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;document.getElementById('appName').innerText='🥛 '+document.getElementById('setName').value;document.getElementById('helpNum').innerText='+91-'+document.getElementById('setPhone').value;document.getElementById('helpNum').href='tel:'+document.getElementById('setPhone').value;save();toast('सेटिंग्स सेव हो गई!')}
+function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;save();toast('बेस रेट सेव हो गया!')}
 function setCircle(a,b){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');let f=`${y}-${m}-${String(a).padStart(2,'0')}`;let last=new Date(y,now.getMonth()+1,0).getDate();let t=`${y}-${m}-${String(Math.min(b,last)).padStart(2,'0')}`;document.getElementById('fromDate').value=f;document.getElementById('toDate').value=t;render()}
 function setBottom(p){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(p=='home')document.getElementById('b1').classList.add('on');if(p=='beche')document.getElementById('b2').classList.add('on');if(p=='grahak')document.getElementById('b3').classList.add('on');if(p=='lekha')document.getElementById('b4').classList.add('on');if(p=='settings')document.getElementById('b5').classList.add('on')}
 function nav(p){setBottom(p);if(p=='settings'){showPage('settings');return}['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));window.scrollTo(0,0);render()}
