@@ -17,8 +17,8 @@ button.small{width:auto;flex:1;padding:8px;font-size:13px}
 input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:6px;text-align:center}
 .total{font-size:19px;font-weight:800;text-align:center;color:#0f9d58}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 0;z-index:99}
-.bottom div{flex:1;text-align:center;font-size:11px;color:#777}.bottom div.on{color:#1a73e8;font-weight:800}.bottom b{font-size:22px;display:block}
+.bottom{position:fixed;bottom:6px;left:8px;right:8px;background:#fff;border-radius:20px;display:flex;padding:6px;z-index:99;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.bottom div{flex:1;text-align:center;font-size:11px;color:#777;padding:6px 0;border-radius:14px}.bottom div.on{background:#1a73e8;color:#fff;font-weight:800;box-shadow:0 3px 8px rgba(26,115,232,.4)}.bottom b{font-size:22px;display:block}
 .hidden{display:none}
 .dateRow{display:flex;gap:8px}.dateRow div{flex:1}
 .flexRow{display:flex;gap:6px}
@@ -109,8 +109,9 @@ function save(){localStorage.setItem('dairy4',JSON.stringify(db));render()}
 function delCust(type,i){let name=db[type][i].n;if(!confirm(name+' को डिलीट करें?'))return;db[type].splice(i,1);save();toast('डिलीट हो गया')}
 function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;document.getElementById('appName').innerText='🥛 '+document.getElementById('setName').value;document.getElementById('helpNum').innerText='+91-'+document.getElementById('setPhone').value;document.getElementById('helpNum').href='tel:'+document.getElementById('setPhone').value;save();toast('सेटिंग्स सेव हो गई!')}
 function setCircle(a,b){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');let f=`${y}-${m}-${String(a).padStart(2,'0')}`;let last=new Date(y,now.getMonth()+1,0).getDate();let t=`${y}-${m}-${String(Math.min(b,last)).padStart(2,'0')}`;document.getElementById('fromDate').value=f;document.getElementById('toDate').value=t;render()}
-function nav(p){if(p=='settings'){showPage('settings');return}['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));window.scrollTo(0,0);render()}
-function showPage(id){['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.add('hidden'));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);render()}
+function setBottom(p){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(p=='home')document.getElementById('b1').classList.add('on');if(p=='beche')document.getElementById('b2').classList.add('on');if(p=='grahak')document.getElementById('b3').classList.add('on');if(p=='lekha')document.getElementById('b4').classList.add('on');if(p=='settings')document.getElementById('b5').classList.add('on')}
+function nav(p){setBottom(p);if(p=='settings'){showPage('settings');return}['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));window.scrollTo(0,0);render()}
+function showPage(id){if(id=='settings')setBottom('settings');['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.add('hidden'));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);render()}
 function goHome(){nav('home')}
 function getRate(f,s){if(s>8.6)s=8.6;return db.base+(f-3)*4+(s-8)*4}
 function fmtDate(d){let a=d.split('-');return a[2]+'/'+a[1]+'/'+a[2].slice(2)}
