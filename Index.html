@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bishnoi Dairy Milk</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#fff;padding:0 12px 100px}
+.top{padding:10px 0;text-align:center;display:flex;align-items:center;gap:10px;justify-content:flex-start}.top img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #1a73e8;background:#fff}.top h2{margin:0;font-size:22px;text-align:left;line-height:1.1}.top small{font-size:12px;color:#666;font-weight:400}
+.help{background:#e8f2ff;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+h3{font-size:16px;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center}
+.icon{width:58px;height:58px;background:#eef0ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 4px}
+.item span{font-size:12px;color:#555;line-height:1.1;display:block}
+.card{background:#f8f9fa;border-radius:14px;padding:12px;margin-top:12px}
+button{background:#1a73e8;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;margin:3px;width:100%}button.g{background:#0f9d58}button.o{background:#f29900}button.w{background:#25D366}button.del{background:#e53935;padding:6px 10px;font-size:13px;width:auto;margin:0}
+button.small{width:auto;flex:1;padding:8px;font-size:13px}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:6px;text-align:center}
+.total{font-size:19px;font-weight:800;text-align:center;color:#0f9d58}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 0;z-index:99}
+.bottom div{flex:1;text-align:center;font-size:11px;color:#777}.bottom div.on{color:#1a73e8;font-weight:800}.bottom b{font-size:22px;display:block}
+.hidden{display:none}
+.dateRow{display:flex;gap:8px}.dateRow div{flex:1}
+.flexRow{display:flex;gap:6px}
+.slip{width:260px;margin:10px auto;background:#fff;border:1px dashed #000;padding:12px;font-family:monospace;text-align:center}
+.slip p{margin:4px 0;text-align:left;font-size:14px}
+.slip .c{text-align:center}
+</style></head><body>
+
+<div class="top"><img src="logo.jpg" onerror="this.src='file:///storage/emulated/0/Download/logo.jpg';this.onerror=null"><div><h2 id="appName">🥛 बिश्नोई डेयरी मिल्क</h2><small>सखी डेयरी • शुद्ध • ताज़ा • भरोसेमंद</small></div></div>
+<div class="help"><span>🎧 मदद चाहिए? कॉल करें</span><a href="tel:9414942091" id="helpNum" style="text-decoration:none;color:#1a73e8">+91-9414942091</a></div>
+
+<div id="home">
+<h3>कामकाज</h3>
+<div class="grid">
+<div class="item" onclick="nav('kharide')"><div class="icon">🥛</div><span>संग्रह</span></div>
+<div class="item" onclick="nav('khalPage')"><div class="icon">🌾</div><span>पशु आहार</span></div>
+<div class="item" onclick="showPage('reportPay')"><div class="icon">👤₹</div><span>अग्रिम भुगतान</span></div>
+<div class="item" onclick="nav('grahak')"><div class="icon">👨‍🌾</div><span>किसान</span></div>
+</div>
+<h3>रिपोर्ट्स और अधिक</h3>
+<div class="grid">
+<div class="item" onclick="showPage('reportGrahak')"><div class="icon">📊</div><span>ग्राहक खरीद रिपोर्ट</span></div>
+<div class="item" onclick="showPage('reportKharid')"><div class="icon">🧾</div><span>दूध खरीद रिपोर्ट</span></div>
+<div class="item" onclick="showPage('reportPay')"><div class="icon">₹</div><span>पेमेंट रिपोर्ट</span></div>
+<div class="item" onclick="showPage('bill')"><div class="icon">🏷️</div><span>बिल</span></div>
+</div>
+<h3>रेट और उत्पाद</h3>
+<div class="grid">
+<div class="item" onclick="showPage('rateChart')"><div class="icon" style="background:#fff3d6">📈</div><span>रेट चार्ट</span></div>
+<div class="item" onclick="showPage('fixedRate')"><div class="icon" style="background:#fff3d6">🧮</div><span>फिक्स्ड रेट</span></div>
+<div class="item" onclick="showPage('slipPage')"><div class="icon" style="background:#ffe0e0">🧾</div><span>पर्ची / Slip</span></div>
+<div class="item" onclick="showPage('settings')"><div class="icon" style="background:#e6f7ec">⚙️</div><span>सेटिंग्स</span></div>
+</div>
+<div class="card"><b>📅 तारीख से तारीख तक हिसाब देखो</b><div class="dateRow"><div><label>कब से</label><input type="date" id="fromDate" onchange="render()"></div><div><label>कब तक</label><input type="date" id="toDate" onchange="render()"></div></div>
+<div class="flexRow"><button class="o small" onclick="setCircle(1,10)">1 से 10</button><button class="o small" onclick="setCircle(11,20)">11 से 20</button><button class="o small" onclick="setCircle(21,31)">21 से 31</button></div>
+<div class="total" id="todayTotal">₹0</div>
+<div id="homeList"></div><button class="o" onclick="printReport('homeList','दूध खरीद रिपोर्ट')">📄 इस रिपोर्ट का PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
+</div>
+
+<div id="kharide" class="hidden card"><h3>⬇️ दूध खरीदें / संग्रह</h3><select id="c1"></select><input type="date" id="d1"><select id="s1"><option>सुबह</option><option>शाम</option></select><input type="number" id="w1" placeholder="वजन (लीटर)" step="0.01"><input type="number" id="f1" placeholder="फैट 4.2" step="0.1" oninput="calcRate()"><input type="number" id="sn1" placeholder="SNF 8.6 तक" step="0.1" max="8.6" oninput="calcRate()"><input id="r1" placeholder="रेट अपने आप" readonly><div class="total" id="amt1">रकम: ₹0</div><button class="g" onclick="addMilk()">✅ एंट्री सेव करो</button><button class="o" onclick="makeSlipFromLast()">🧾 इसी की पर्ची बनाओ</button><div id="list1"></div><button class="o" onclick="printReport('list1','दूध खरीद रिपोर्ट')">📄 सिर्फ इसका PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
+<div id="beche" class="hidden card"><h3>⬆️ दूध बेचें</h3><select id="c2"></select><input type="date" id="d2"><input type="number" id="w2" placeholder="लीटर"><input type="number" id="r2" placeholder="रेट प्रति लीटर"><button class="g" onclick="addDene()">✅ सेव करो</button><div id="list2"></div><button class="o" onclick="printReport('list2','दूध बेचें रिपोर्ट')">📄 सिर्फ इसका PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
+<div id="grahak" class="hidden card"><h3>👥 किसान / ग्राहक जोड़ो</h3><input id="n1" placeholder="नाम - जैसे PATASI DEVI"><input id="code1" placeholder="ग्राहक Code - जैसे 31"><input id="p1" placeholder="मोबाइल"><select id="type1"><option value="lene">दूध देने वाला</option><option value="dene">दूध लेने वाला</option></select><button class="g" onclick="addCust2()">➕ जोड़ो</button><div id="grahakList"></div><button class="o" onclick="printReport('grahakList','ग्राहक लिस्ट')">📄 ग्राहक लिस्ट का PDF</button></div>
+<div id="lekha" class="hidden card"><h3>📒 लेखा</h3><div class="total" id="lekhaTotal"></div><div id="lekhaList"></div><button class="o" onclick="printReport('lekhaList','लेखा रिपोर्ट')">📄 सिर्फ इसका PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
+
+<div id="settings" class="hidden card"><h3>⚙️ सेटिंग्स</h3>
+<label>डेयरी का नाम</label><input id="setName" value="बिश्नोई डेयरी मिल्क">
+<label>मोबाइल नंबर</label><input id="setPhone" value="9414942091">
+<label>बेस रेट (फैट 3.0, SNF 8.0 पर)</label><input id="setBase" type="number" value="37">
+<button class="g" onclick="saveSettings()">✅ सेटिंग्स सेव करो</button>
+<button onclick="goHome()">⬅️ वापस</button></div>
+
+<div id="rateChart" class="hidden card"><h3>📈 रेट चार्ट - SNF 8.6 तक</h3><p>फैट 5.5, SNF 8.6 = ₹49.40</p><div id="chartBox"></div><button class="o" onclick="printReport('chartBox','रेट चार्ट')">📄 रेट चार्ट का PDF</button><button onclick="goHome()">⬅️ वापस</button></div>
+<div id="fixedRate" class="hidden card"><h3>🧮 फिक्स्ड रेट</h3><input type="number" id="ff" placeholder="फैट" oninput="calcFixed()"><input type="number" id="ss" placeholder="SNF 8.6 तक" oninput="calcFixed()"><div class="total" id="fixedOut">रेट: ₹0</div><button onclick="goHome()">⬅️ वापस</button></div>
+<div id="khalPage" class="hidden card"><h3>🌾 पशु आहार - खल / चूरी</h3><select id="c3"></select><input type="date" id="d3"><input id="item3" placeholder="खल / चूरी"><input type="number" id="kg3" placeholder="किलो"><input type="number" id="rate3" placeholder="रेट प्रति किलो"><button class="g" onclick="addKhal()">✅ सेव करो</button><div id="list3"></div><button class="o" onclick="printReport('list3','खल-चूरी रिपोर्ट')">📄 सिर्फ इसका PDF</button><button onclick="goHome()">⬅️ वापस</button></div>
+<div id="reportGrahak" class="hidden card"><h3>📊 ग्राहक खरीद दूध रिपोर्ट</h3><div id="rgList"></div><button class="o" onclick="printReport('rgList','ग्राहक खरीद दूध रिपोर्ट')">📄 इस रिपोर्ट का PDF बनाओ</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
+<div id="reportKharid" class="hidden card"><h3>🧾 दूध खरीद रिपोर्ट</h3><div id="rkList"></div><button class="o" onclick="printReport('rkList','दूध खरीद रिपोर्ट')">📄 इस रिपोर्ट का PDF बनाओ</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
+<div id="reportPay" class="hidden card"><h3>₹ पेमेंट / अग्रिम रिपोर्ट</h3><div id="rpList"></div><button class="o" onclick="printReport('rpList','पेमेंट रिपोर्ट')">📄 इस रिपोर्ट का PDF बनाओ</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
+
+<div id="slipPage" class="hidden card"><h3>🧾 ग्राहक पर्ची - DUPLICATE SLIP</h3>
+<label>ग्राहक चुनो</label><select id="slipCust" onchange="loadSlipEntries()"></select>
+<label>कौन सी एंट्री की पर्ची?</label><select id="slipEntry"></select>
+<label>दूध का टाइप</label><select id="milkType"><option>C - गाय</option><option>B - भैंस</option></select>
+<button class="g" onclick="makeSlip()">🧾 पर्ची बनाओ</button>
+<div id="slipPrintArea"><div id="slipOut"></div></div>
+<button class="o" onclick="printOnly('slipPrintArea')">🖨️ पर्ची प्रिंट / PDF</button><button class="w" onclick="shareSlipWA()">🟢 पर्ची WhatsApp पर भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
+
+<div id="bill" class="hidden card"><h3>🏷️ बिल - बिश्नोई डेयरी मिल्क</h3><select id="billCust"></select><div class="dateRow"><div><label>कब से</label><input type="date" id="billFrom" onchange="makeBill()"></div><div><label>कब तक</label><input type="date" id="billTo" onchange="makeBill()"></div></div><button class="g" onclick="makeBill()">बिल बनाओ</button><div id="printArea"><div id="billOut"></div></div><button class="o" onclick="printOnly('printArea')">📄 सिर्फ बिल का PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर बिल भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
+
+<div class="bottom">
+<div class="on" id="b1" onclick="nav('home')"><b>⬇️</b>दूध खरीदें</div>
+<div id="b2" onclick="nav('beche')"><b>⬆️</b>दूध बेचें</div>
+<div id="b3" onclick="nav('grahak')"><b>👥</b>ग्राहक</div>
+<div id="b4" onclick="nav('lekha')"><b>🏛️</b>लेखा</div>
+<div id="b5" onclick="nav('settings')"><b>⚙️</b>सेटिंग्स</div>
+</div>
+
+<script>
+let db=JSON.parse(localStorage.getItem('dairy4')||'{"lene":[],"dene":[],"milk":[],"deneList":[],"khalList":[],"base":37}');
+let _fix=false;
+db.lene.forEach((x,i)=>{if(!x.code||x.code=='undefined'||x.code=='-'){x.code=String(i+1);_fix=true}});
+db.dene.forEach((x,i)=>{if(!x.code||x.code=='undefined'||x.code=='-'){x.code=String(db.lene.length+i+1);_fix=true}});
+if(_fix)localStorage.setItem('dairy4',JSON.stringify(db));
+function getCode(name){let all=[...db.lene,...db.dene];let f=all.find(x=>x.n==name);if(!f||!f.code||f.code=='undefined'||f.code=='-')return '-';return f.code}
+function save(){localStorage.setItem('dairy4',JSON.stringify(db));render()}
+function delCust(type,i){let name=db[type][i].n;if(!confirm(name+' को डिलीट करें?'))return;db[type].splice(i,1);save();alert('डिलीट हो गया')}
+function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;document.getElementById('appName').innerText='🥛 '+document.getElementById('setName').value;document.getElementById('helpNum').innerText='+91-'+document.getElementById('setPhone').value;document.getElementById('helpNum').href='tel:'+document.getElementById('setPhone').value;save();alert('सेटिंग्स सेव हो गई!')}
+function setCircle(a,b){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');let f=`${y}-${m}-${String(a).padStart(2,'0')}`;let last=new Date(y,now.getMonth()+1,0).getDate();let t=`${y}-${m}-${String(Math.min(b,last)).padStart(2,'0')}`;document.getElementById('fromDate').value=f;document.getElementById('toDate').value=t;render()}
+function nav(p){if(p=='settings'){showPage('settings');return}['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));window.scrollTo(0,0);render()}
+function showPage(id){['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.add('hidden'));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);render()}
+function goHome(){nav('home')}
+function getRate(f,s){if(s>8.6)s=8.6;return db.base+(f-3)*4+(s-8)*4}
+function fmtDate(d){let a=d.split('-');return a[2]+'/'+a[1]+'/'+a[2].slice(2)}
+function printReport(id,title){let html=document.getElementById(id).innerHTML;let fd=document.getElementById('fromDate')?document.getElementById('fromDate').value:'';let td=document.getElementById('toDate')?document.getElementById('toDate').value:'';let m=db.milk.filter(x=>{if(fd&&x.d<fd)return false;if(td&&x.d>td)return false;return true});let tot=m.reduce((a,b)=>a+b.amt,0),lit=m.reduce((a,b)=>a+b.w,0);let w=window.open('','','width=800,height=700');w.document.write(`<html><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:system-ui;padding:16px;color:#000}.head{text-align:center;border:2px solid #1a73e8;border-radius:12px;padding:12px;background:#e8f2ff}.head h1{margin:0;color:#1a73e8;font-size:26px}.head p{margin:2px}table{width:100%;border-collapse:collapse;margin-top:14px}th{background:#1a73e8;color:#fff;padding:10px;font-size:13px}td{border:1px solid #999;padding:8px;text-align:center;font-size:13px}.tot{text-align:right;margin-top:14px;font-size:18px;font-weight:800}.sign{display:flex;justify-content:space-between;margin-top:40px}.footer{text-align:center;margin-top:15px;color:#777;font-size:11px;border-top:1px dashed #aaa;padding-top:8px}</style></head><body><div class="head"><h1>🥛 बिश्नोई डेयरी मिल्क</h1><p>मोबाइल: 9414942091</p><p><b>${title}</b></p><p>तारीख: ${fd} से ${td} तक</p></div>`+html+`<div class="tot">कुल दूध: ${lit.toFixed(2)} लीटर | कुल रकम: ₹${tot.toFixed(2)}</div><div class="sign"><span>ग्राहक के हस्ताक्षर</span><span>डेयरी संचालक</span></div><div class="footer">यह रिपोर्ट बिश्नोई डेयरी मिल्क ऐप से बनी है</div></body></html>`);w.document.close();setTimeout(()=>{w.print();},500)}
+function printOnly(id){let html=document.getElementById(id).innerHTML;let w=window.open('','','width=400,height=600');w.document.write(`<html><head><meta charset="UTF-8"><title>Slip</title><style>body{font-family:monospace;padding:8px;color:#000}table{width:100%}td{padding:4px;font-size:14px}</style></head><body>`+html+`</body></html>`);w.document.close();setTimeout(()=>{w.print();},500)}
+function shareWA(){let sel=document.getElementById('billCust')?document.getElementById('billCust').value:'';let bf=document.getElementById('billFrom').value,bt=document.getElementById('billTo').value;let m=db.milk.filter(x=>x.c==sel);if(bf)m=m.filter(x=>x.d>=bf);if(bt)m=m.filter(x=>x.d<=bt);let tot=m.reduce((a,b)=>a+b.amt,0);let lines=m.map(x=>`${x.d} ${x.sh} - ${x.w}L Fat ${x.f} SNF ${x.s} Rate ${x.r} = ₹${x.amt.toFixed(2)}`).join('%0A');let msg=`*🥛 बिश्नोई डेयरी मिल्क*%0Aग्राहक: ${sel}%0Aतारीख: ${bf} से ${bt}%0A----------------%0A${lines}%0A----------------%0Aकुल दूध: ${m.reduce((a,b)=>a+b.w,0).toFixed(2)} लीटर%0Aकुल रकम: ₹${tot.toFixed(2)}%0Aमोबाइल: 9414942091`;window.open('https://wa.me/?text='+msg,'_blank')}
+function shareSlipWA(){let txt=document.getElementById('slipOut').innerText;window.open('https://wa.me/?text='+encodeURIComponent('🥛 बिश्नोई डेयरी मिल्क\n'+txt),'_blank')}
+function calcRate(){let f=parseFloat(document.getElementById('f1').value),s=parseFloat(document.getElementById('sn1').value),w=parseFloat(document.getElementById('w1').value);if(!isNaN(f)&&!isNaN(s)){let r=getRate(f,s);document.getElementById('r1').value=r.toFixed(2);if(!isNaN(w))document.getElementById('amt1').innerText='रकम: ₹'+(w*r).toFixed(2)}}
+function calcFixed(){let f=parseFloat(document.getElementById('ff').value),s=parseFloat(document.getElementById('ss').value);if(!isNaN(f)&&!isNaN(s))document.getElementById('fixedOut').innerText='रेट: ₹'+getRate(f,s).toFixed(2)+' (SNF 8.6 तक)'}
+function addCust2(){let n=document.getElementById('n1').value,code=document.getElementById('code1').value||String(db.lene.length+db.dene.length+1),p=document.getElementById('p1').value,t=document.getElementById('type1').value;if(!n)return alert('नाम लिखो');db[t].push({n,code,p});save();alert('जुड़ गया - Code: '+code)}
+function addMilk(){let c=document.getElementById('c1').value,w=parseFloat(document.getElementById('w1').value),f=document.getElementById('f1').value,s=parseFloat(document.getElementById('sn1').value),r=parseFloat(document.getElementById('r1').value),d=document.getElementById('d1').value||new Date().toISOString().slice(0,10),sh=document.getElementById('s1').value;if(!c||isNaN(w))return alert('ग्राहक और वजन चुनो');if(s>8.6){s=8.6;alert('SNF 8.6 से ऊपर है, 8.6 का रेट लगेगा')}db.milk.push({c,w,f,s,r,amt:w*r,d,sh});save();alert('हो गया ₹'+(w*r).toFixed(2))}
+function makeSlipFromLast(){let m=db.milk[db.milk.length-1];if(!m)return alert('पहले एंट्री करो');document.getElementById('slipCust').value=m.c;loadSlipEntries();document.getElementById('slipEntry').selectedIndex=document.getElementById('slipEntry').options.length-1;makeSlip();showPage('slipPage')}
+function loadSlipEntries(){let c=document.getElementById('slipCust').value;let m=db.milk.filter(x=>x.c==c);document.getElementById('slipEntry').innerHTML=m.map((x,i)=>`<option value="${i}">${x.d} ${x.sh} - ${x.w} L</option>`).join('')}
+function makeSlip(){let c=document.getElementById('slipCust').value;let cust=[...db.lene,...db.dene].find(x=>x.n==c)||{code:'-',n:c};let m=db.milk.filter(x=>x.c==c);let idx=parseInt(document.getElementById('slipEntry').value||0);let e=m[idx];if(!e)return alert('एंट्री चुनो');let type=document.getElementById('milkType').value[0];let now=new Date();let printTime=now.toLocaleDateString('en-GB')+' '+now.toLocaleTimeString('en-GB');let shift=e.sh=='सुबह'?'M':'E';let pid='000000001912800'+String(getCode(c)||'').padStart(3,'0');document.getElementById('slipOut').innerHTML=`<div class="slip"><p class="c">DUPLICATE SLIP</p><p class="c">🥛 बिश्नोई डेयरी मिल्क</p><p>------------------------------</p><p>DATE:${fmtDate(e.d)} &nbsp; SHIFT:${shift}</p><p>MP ID :00000000001912</p><p>MP NAME:BISHNOI DAIRY</p><p>------------------------------</p><p>P.ID :${pid}</p><p>P.NAME: ${cust.n.toUpperCase()}</p><p>MILK TYPE:${type}</p><p>------------------------------</p><p>FAT%: ${parseFloat(e.f).toFixed(2)} &nbsp; SNF%: ${parseFloat(e.s).toFixed(2)}</p><p>RATE &nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;&nbsp;&nbsp;${parseFloat(e.r).toFixed(2)}</p><p>WEIGHT &nbsp;: (L)${parseFloat(e.w).toFixed(2)}</p><p>AMOUNT &nbsp;: &nbsp;&nbsp;&nbsp;&nbsp;${e.amt.toFixed(2)}</p><p>------------------------------</p><p>PRINT:${printTime}</p><p class="c">धन्यवाद! 🙏</p></div>`}
+function addDene(){let c=document.getElementById('c2').value,w=parseFloat(document.getElementById('w2').value),r=parseFloat(document.getElementById('r2').value),d=document.getElementById('d2').value||new Date().toISOString().slice(0,10);if(!c||isNaN(w))return alert('पूरा भरो');db.deneList.push({c,w,r,amt:w*r,d});save()}
+function addKhal(){let c=document.getElementById('c3').value,it=document.getElementById('item3').value,kg=parseFloat(document.getElementById('kg3').value),r=parseFloat(document.getElementById('rate3').value),d=document.getElementById('d3').value||new Date().toISOString().slice(0,10);if(!c||isNaN(kg))return alert('पूरा भरो');db.khalList.push({c,it,kg,r,amt:kg*r,d});save();alert('सेव हो गया')}
+function makeBill(){let c=document.getElementById('billCust').value;let bf=document.getElementById('billFrom').value,bt=document.getElementById('billTo').value;let m=db.milk.filter(x=>x.c==c);if(bf)m=m.filter(x=>x.d>=bf);if(bt)m=m.filter(x=>x.d<=bt);let tot=m.reduce((a,b)=>a+b.amt,0);let lit=m.reduce((a,b)=>a+b.w,0);let khal=db.khalList.filter(x=>x.c==c);if(bf)khal=khal.filter(x=>x.d>=bf);if(bt)khal=khal.filter(x=>x.d<=bt);let khalTot=khal.reduce((a,b)=>a+b.amt,0);let rows=m.map(x=>`<tr><td>${x.d}</td><td>${x.sh}</td><td>${x.w}</td><td>${x.f}</td><td>${x.s}</td><td>${x.r}</td><td>₹${x.amt.toFixed(2)}</td></tr>`).join('');let khalRows=khal.map(x=>`<tr><td>${x.d}</td><td colspan="2">${x.it}</td><td>${x.kg} किलो</td><td>₹${x.r}</td><td colspan="2">₹${x.amt.toFixed(2)}</td></tr>`).join('');document.getElementById('billOut').innerHTML=`<div style="border:2px solid #1a73e8;border-radius:12px;padding:12px;background:#fff"><h2 style="text-align:center;color:#1a73e8;margin:0">🥛 बिश्नोई डेयरी मिल्क</h2><p style="text-align:center;margin:4px">मोबाइल: 9414942091</p><hr><p><b>ग्राहक:</b> ${c}</p><p><b>तारीख:</b> ${bf||'-'} से ${bt||'-'} तक</p><table><tr><th>तारीख</th><th>समय</th><th>वजन</th><th>फैट</th><th>SNF</th><th>रेट</th><th>रकम</th></tr>${rows||'<tr><td colspan="7">कोई एंट्री नहीं</td></tr>'}</table>${khal.length?`<h4>🌾 खल-चूरी</h4><table><tr><th>तारीख</th><th colspan="2">चीज़</th><th>किलो</th><th>रेट</th><th colspan="2">रकम</th></tr>${khalRows}</table>`:''}<div style="text-align:right;margin-top:12px;font-size:18px"><p>कुल दूध: <b>${lit.toFixed(2)} लीटर</b></p><p>दूध की रकम: <b>₹${tot.toFixed(2)}</b></p><p>खल-चूरी: <b>₹${khalTot.toFixed(2)}</b></p><p style="font-size:20px;color:#0f9d58">कुल देना है: <b>₹${(tot+khalTot).toFixed(2)}</b></p></div><p style="text-align:center">धन्यवाद! 🙏</p></div>`}
+function render(){
+let fd=document.getElementById('fromDate').value,td=document.getElementById('toDate').value;
+if(!fd&&!td){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');fd=`${y}-${m}-01`;td=`${y}-${m}-${new Date(y,now.getMonth()+1,0).getDate()}`;document.getElementById('fromDate').value=fd;document.getElementById('toDate').value=td;document.getElementById('billFrom').value=fd;document.getElementById('billTo').value=td}
+document.getElementById('c1').innerHTML=db.lene.map(x=>`<option>${x.n}</option>`).join('');
+document.getElementById('c2').innerHTML=db.dene.map(x=>`<option>${x.n}</option>`).join('');
+document.getElementById('c3').innerHTML=[...db.lene,...db.dene].map(x=>`<option>${x.n}</option>`).join('');
+document.getElementById('billCust').innerHTML=[...db.lene,...db.dene].map(x=>`<option>${x.n}</option>`).join('');
+document.getElementById('slipCust').innerHTML=[...db.lene,...db.dene].map(x=>`<option>${x.n}</option>`).join('');
+let m=db.milk.filter(x=>{if(fd&&x.d<fd)return false;if(td&&x.d>td)return false;return true});
+let tot=m.reduce((a,b)=>a+b.amt,0),lit=m.reduce((a,b)=>a+b.w,0);
+document.getElementById('todayTotal').innerText=`₹${tot.toFixed(2)} • ${lit.toFixed(2)} लीटर (${fd} से ${td})`;
+let tbl='<table><tr><th>Code</th><th>तारीख</th><th>नाम</th><th>वजन</th><th>फैट</th><th>SNF</th><th>रेट</th><th>रकम</th></tr>'+m.map(x=>{return `<tr><td>${getCode(x.c)}</td><td>${x.d}</td><td>${x.c}</td><td>${x.w}</td><td>${x.f}</td><td>${x.s}</td><td>${x.r}</td><td>${x.amt.toFixed(2)}</td></tr>`}).join('')+'</table>';
+document.getElementById('homeList').innerHTML=tbl;document.getElementById('list1').innerHTML=tbl;
+document.getElementById('list2').innerHTML='<table><tr><th>तारीख</th><th>नाम</th><th>लीटर</th><th>रेट</th><th>रकम</th></tr>'+db.deneList.map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${x.w}</td><td>${x.r}</td><td>${x.amt.toFixed(2)}</td></tr>`).join('')+'</table>';
+document.getElementById('grahakList').innerHTML='<table><tr><th>Code</th><th>नाम</th><th>मोबाइल</th><th>टाइप</th><th>Delete</th></tr>'+db.lene.map((x,i)=>`<tr><td>${x.code}</td><td>${x.n}</td><td>${x.p||'-'}</td><td>देने वाला</td><td><button class="del" onclick="delCust(\'lene\',${i})">🗑️</button></td></tr>`).join('')+db.dene.map((x,i)=>`<tr><td>${x.code}</td><td>${x.n}</td><td>${x.p||'-'}</td><td>लेने वाला</td><td><button class="del" onclick="delCust(\'dene\',${i})">🗑️</button></td></tr>`).join('')+'</table>';
+document.getElementById('list3').innerHTML='<table><tr><th>तारीख</th><th>नाम</th><th>चीज़</th><th>किलो</th><th>रकम</th></tr>'+db.khalList.map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${x.it}</td><td>${x.kg}</td><td>${x.amt.toFixed(2)}</td></tr>`).join('')+'</table>';
+document.getElementById('rgList').innerHTML=tbl;document.getElementById('rkList').innerHTML=tbl;
+document.getElementById('rpList').innerHTML='<p>कुल देना है (खरीद): ₹'+tot.toFixed(2)+'</p><p>कुल लेना है (बिक्री): ₹'+db.deneList.reduce((a,b)=>a+b.amt,0).toFixed(2)+'</p>';
+document.getElementById('lekhaTotal').innerText='खरीद ₹'+tot.toFixed(2)+' | बिक्री ₹'+db.deneList.reduce((a,b)=>a+b.amt,0).toFixed(2)+' | खल ₹'+db.khalList.reduce((a,b)=>a+b.amt,0).toFixed(2);
+document.getElementById('lekhaList').innerHTML=tbl;
+let ch='';for(let f=3.0;f<=5.5;f+=0.1){ch+=`फैट ${f.toFixed(1)} - SNF 8.0: ₹${getRate(f,8.0).toFixed(2)} | 8.3: ₹${getRate(f,8.3).toFixed(2)} | 8.6: ₹${getRate(f,8.6).toFixed(2)} (MAX)<br>`}document.getElementById('chartBox').innerHTML=ch;
+}
+render();
+</script></body></html>
