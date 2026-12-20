@@ -4,23 +4,22 @@
 <meta name="theme-color" content="#0f9d58">
 <link rel="apple-touch-icon" href="logo.jpg">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}html,body{overflow-x:hidden;max-width:100%}body{margin:0;background:#f1f5f9;padding:0 12px 200px;color:#0f172a}
-.top{margin:0 -12px;padding:16px 14px 18px;background:linear-gradient(135deg,#0f9d58,#16a34a 55%,#15803d);display:flex;align-items:center;gap:12px;color:#fff;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(15,157,88,.35)}.top img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}.top h2{margin:0;font-size:23px;line-height:1.1}.top small{font-size:12.5px;color:#dcfce7;font-weight:500}
-.help{background:#fff;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #e2e8f0}.help a{color:#0f9d58}
-h3{font-size:16px;margin:18px 0 10px;color:#0f172a}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}html,body{overflow-x:hidden;max-width:100%}body{margin:0;background:#f8fafc;padding:0 12px 190px;color:#0f172a}
+.top{margin:0 -12px;padding:14px 14px 38px;background:linear-gradient(135deg,#1a7a2e,#0f9d58 55%,#4ade80);position:relative;overflow:hidden;color:#fff;border-radius:0 0 28px 28px}.top::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:rgba(255,255,255,.12);border-radius:50%}.topRow{display:flex;align-items:center;gap:12px;position:relative;z-index:2}.top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.top h2{margin:0;font-size:26px;line-height:1;font-family:Georgia,serif;font-style:italic}.top small{font-size:12px;color:#e7f9ee}.namaste{margin:10px 0 0 auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;position:relative;z-index:2}
+.help{margin:-22px 0 0;position:relative;z-index:5;background:#fff;border-radius:20px;padding:12px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.12);border:1px solid #eef2f7}.help b{font-size:16px;color:#14532d}.help small{font-size:11.5px;color:#64748b}.help a{background:linear-gradient(135deg,#16a34a,#0f9d58);color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 4px 12px rgba(15,157,88,.3)}
+.secHead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.secHead h3{margin:0;font-size:19px;border-left:4px solid #16a34a;padding-left:9px}.secHead a{color:#15803d;font-size:13px;font-weight:700;text-decoration:none}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
-.item{background:#fff;border-radius:18px;padding:12px 4px 10px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #eef2f7;cursor:pointer}.item:active{transform:scale(.96)}
-.icon{width:56px;height:56px;background:linear-gradient(135deg,#e0f2fe,#dbeafe);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 6px}
-.item span{font-size:12px;color:#334155;line-height:1.2;display:block;font-weight:600}
+.item{background:#fff;border-radius:18px;padding:12px 4px 10px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eef2f7;cursor:pointer}.item:active{transform:scale(.96)}
+.icon{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 7px}.item b{font-size:12.5px;color:#0f172a;line-height:1.15;display:block}.item span{font-size:10.5px;color:#94a3b8;line-height:1.2;display:block;margin-top:2px}
 .card{background:#fff;border-radius:20px;padding:14px;margin-top:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid #eef2f7}
 button{background:linear-gradient(135deg,#2563eb,#1a73e8);color:#fff;border:0;padding:13px;border-radius:14px;font-weight:800;margin:4px 0;width:100%;font-size:15px;box-shadow:0 4px 12px rgba(37,99,235,.25);cursor:pointer}button:active{transform:scale(.98)}button.g{background:linear-gradient(135deg,#16a34a,#0f9d58);box-shadow:0 4px 12px rgba(15,157,88,.25)}button.o{background:linear-gradient(135deg,#f59e0b,#f29900);box-shadow:0 4px 12px rgba(245,158,11,.25)}button.w{background:linear-gradient(135deg,#22c55e,#16a34a)}button.del{background:#ef4444;padding:7px 11px;font-size:13px;width:auto;margin:0;box-shadow:none}
 button.small{width:auto;flex:1;padding:10px;font-size:13px}
 input,select{width:100%;padding:13px 12px;margin:6px 0;border:1.5px solid #e2e8f0;border-radius:14px;font-size:16px;max-width:100%;background:#f8fafc;outline:none}input:focus,select:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #e2e8f0;padding:8px;text-align:center}th{background:#0f172a;color:#fff}
 .total{font-size:20px;font-weight:900;text-align:center;color:#0f9d58;margin:8px 0}
-.bottom{position:fixed;bottom:10px;left:10px;right:10px;background:#ffffff;border-radius:26px;display:flex;align-items:flex-end;padding:8px 6px 8px;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid #e2e8f0}
-.bottom div{flex:1;text-align:center;font-size:10.5px;color:#94a3b8;padding:8px 2px 6px;border-radius:18px;font-weight:700;line-height:1.1;cursor:pointer;transition:.2s}.bottom div b{font-size:24px;display:block;margin-bottom:2px}.bottom div.on{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#15803d;box-shadow:0 4px 12px rgba(15,157,88,.18);transform:translateY(-2px)}.bottom div.on b{font-size:26px}
-.bottom div.center{flex:1.2;margin-top:-28px}.bottom div.center .centerBtn{width:58px;height:58px;margin:0 auto;background:linear-gradient(135deg,#16a34a,#0f9d58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:0 8px 18px rgba(15,157,88,.45);border:3px solid #fff}.bottom div.center.on{background:transparent;box-shadow:none;transform:none}.bottom div.center.on span{color:#15803d}
+.bottom{position:fixed;bottom:10px;left:10px;right:10px;background:#fff;border-radius:26px;display:flex;align-items:flex-end;padding:6px 6px 8px;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid #e2e8f0}
+.bottom div{flex:1;text-align:center;font-size:11px;color:#94a3b8;padding:8px 2px 6px;border-radius:18px;font-weight:700;line-height:1.1;cursor:pointer}.bottom div b{font-size:24px;display:block;margin-bottom:2px}.bottom div.on{color:#15803d}.bottom div.on::after{content:'';display:block;width:18px;height:3px;background:#15803d;border-radius:99px;margin:4px auto 0}
+.bottom div.center{flex:1.2;margin-top:-32px}.bottom div.center .centerBtn{width:60px;height:60px;margin:0 auto;background:linear-gradient(135deg,#16a34a,#0f9d58);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 8px 18px rgba(15,157,88,.45);border:3px solid #fff}.bottom div.center.on{background:transparent;box-shadow:none;transform:none}.bottom div.center.on span{color:#15803d}
 .hidden{display:none}
 .dateRow{display:flex;gap:8px}.dateRow div{flex:1}
 .flexRow{display:flex;gap:6px}
@@ -34,37 +33,43 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-top:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}.gallery img{min-width:88%;height:200px;object-fit:cover;border-radius:18px;scroll-snap-align:center}
 .galleryHint{text-align:center;font-size:12px;color:#94a3b8;margin:4px 0 0}
 .printHead{text-align:center;border:2px solid #1a73e8;border-radius:12px;padding:12px;background:#e8f2ff;margin-bottom:12px}.printHead h1{margin:0;color:#1a73e8;font-size:26px}.printHead p{margin:2px}
+.hisabTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.hisabTop b{font-size:17px}.hisabTop a{color:#15803d;font-size:12px;font-weight:700;text-decoration:none;background:#dcfce7;padding:6px 10px;border-radius:999px}
+.hisabTabs{display:flex;gap:8px;margin-bottom:12px}.hisabTabs button{flex:1;padding:9px 4px;font-size:12px;background:#f1f5f9;color:#334155;box-shadow:none;border:1px solid #e2e8f0;margin:0}.hisabTabs button.on{background:#15803d;color:#fff;border-color:#15803d}
+.hisabStats{display:flex;gap:8px}.hisabStats div{flex:1;background:#fff;border:1px solid #eef2f7;border-radius:14px;padding:10px 8px}.hisabStats div:last-child{background:#f0fdf4;border-color:#bbf7d0}.hisabStats small{font-size:11px;color:#64748b}.hisabStats b{font-size:15px;display:block;margin-top:2px}
 @media print{body *{visibility:hidden}#slipPrintArea,#slipPrintArea *{visibility:visible}#slipPrintArea{position:absolute;left:0;top:0;width:100%;padding:10px}.bottom{display:none!important}}
 </style></head><body>
 <div id="toast"></div>
 <div id="confirmBox"><b id="confirmText">Delete karein?</b><br><br><button class="del" onclick="confirmYes()">Yes</button> <button class="g" onclick="confirmNo()">No</button></div>
-<div class="top"><img src="logo.jpg" onerror="this.src='file:///storage/emulated/0/Download/logo.jpg';this.onerror=null"><div><h2 id="appName">🥛 बिश्नोई डेयरी मिल्क</h2><small>सखी डेयरी • शुद्ध • ताज़ा • भरोसेमंद</small></div></div>
-<div class="help"><span>🎧 मदद चाहिए? Call</span><a href="tel:9414942091" id="helpNum" style="text-decoration:none">+91-9414942091</a></div>
+<div class="top"><div class="topRow"><img src="logo.jpg" onerror="this.src='file:///storage/emulated/0/Download/logo.jpg';this.onerror=null"><div><h2>Bishnoi Dairy Milk <span style="font-size:12px">®</span></h2><small>Sakhi Dairy • Shuddha • Taza • Bharosemand</small><div><span class="namaste">👤 Namaste, Ramesh ji ›</span></div></div><div style="margin-left:auto;font-size:22px;position:relative;z-index:2">🔔<span style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center">2</span></div></div></div>
+<div class="help"><div><b>Madad chahiye?</b><br><small>Koi bhi jaankari ke liye sampark karein</small></div><a href="tel:9414942091">📞 Call +91-9414942091</a></div>
 <div id="home">
-<h3>कामकाज</h3>
+<div class="secHead"><h3>Kamkaj</h3><a href="#" onclick="return false">Sab Dekho ›</a></div>
 <div class="grid">
-<div class="item" onclick="nav('kharide')"><div class="icon">🥛</div><span>संग्रह</span></div>
-<div class="item" onclick="nav('khalPage')"><div class="icon">🌾</div><span>पशु आहार</span></div>
-<div class="item" onclick="showPage('reportPay')"><div class="icon">👤₹</div><span>अग्रिम भुगतान</span></div>
-<div class="item" onclick="nav('grahak')"><div class="icon">👨‍🌾</div><span>किसान</span></div>
+<div class="item" onclick="nav('kharide')"><div class="icon" style="background:#dcfce7">🥛</div><b>Sangrah</b><span>Dudh Collection</span></div>
+<div class="item" onclick="nav('khalPage')"><div class="icon" style="background:#fef3c7">🌾</div><b>Pashu Aahar</b><span>Cattle Feed</span></div>
+<div class="item" onclick="showPage('reportPay')"><div class="icon" style="background:#dcfce7">💰</div><b>Agrim Bhugtan</b><span>Advance Payment</span></div>
+<div class="item" onclick="nav('grahak')"><div class="icon" style="background:#e0f2fe">👨‍🌾</div><b>Kisan</b><span>Farmers</span></div>
 </div>
-<h3>रिपोर्ट्स और अधिक</h3>
+<div class="secHead"><h3>Reports aur Adhik</h3><a href="#" onclick="return false">Sab Dekho ›</a></div>
 <div class="grid">
-<div class="item" onclick="showPage('reportGrahak')"><div class="icon">📊</div><span>ग्राहक खरीद रिपोर्ट</span></div>
-<div class="item" onclick="showPage('reportKharid')"><div class="icon">🧾</div><span>दूध खरीद रिपोर्ट</span></div>
-<div class="item" onclick="showPage('reportPay')"><div class="icon">₹</div><span>पेमेंट रिपोर्ट</span></div>
-<div class="item" onclick="showPage('bill')"><div class="icon">🏷️</div><span>बिल</span></div>
+<div class="item" onclick="showPage('reportGrahak')"><div class="icon" style="background:#fee2e2">📊</div><b>Grahak Kharid Report</b><span>Customer Sale</span></div>
+<div class="item" onclick="showPage('reportKharid')"><div class="icon" style="background:#dbeafe">🧾</div><b>Dudh Kharid Report</b><span>Milk Purchase</span></div>
+<div class="item" onclick="showPage('reportPay')"><div class="icon" style="background:#fef3c7">₹</div><b>Payment Report</b><span>Payment Details</span></div>
+<div class="item" onclick="showPage('bill')"><div class="icon" style="background:#dcfce7">🧾</div><b>Bill</b><span>Receipt / Invoice</span></div>
 </div>
-<h3>रेट और उत्पाद</h3>
-<div class="grid">
-<div class="item" onclick="showPage('fixedRate')"><div class="icon" style="background:#fef3c7">🧮</div><span>फिक्स्ड रेट</span></div>
-<div class="item" onclick="showPage('slipPage')"><div class="icon" style="background:#fee2e2">🧾</div><span>पर्ची / Slip</span></div>
-<div class="item" onclick="showPage('settings')"><div class="icon" style="background:#dcfce7">⚙️</div><span>सेटिंग्स</span></div>
+<div class="secHead"><h3>Rate aur Utpad</h3></div>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="item" onclick="showPage('fixedRate')"><div class="icon" style="background:#dcfce7">🏷️</div><b>Fixed Rate</b><span>Aaj Ka Bhav</span></div>
+<div class="item" onclick="showPage('slipPage')"><div class="icon" style="background:#ede9fe">🧾</div><b>Parchi Slip</b><span>Milk Slip</span></div>
+<div class="item" onclick="showPage('settings')"><div class="icon" style="background:#e2e8f0">⚙️</div><b>Settings</b><span>App Settings</span></div>
 </div>
-<div class="card"><b>📅 हिसाब देखो</b><div class="dateRow"><div><label>कब से</label><input type="date" id="fromDate" onchange="render()"></div><div><label>कब तक</label><input type="date" id="toDate" onchange="render()"></div></div>
-<div class="flexRow"><button class="o small" onclick="setCircle(1,10)">1 से 10</button><button class="o small" onclick="setCircle(11,20)">11 से 20</button><button class="o small" onclick="setCircle(21,31)">21 से 31</button></div>
+<div class="card"><div class="hisabTop"><b>🧮 Hisab Dekho</b><a href="#" onclick="return false">Aaj ka Hisab ›</a></div>
+<div class="hisabTabs"><button class="on" onclick="setHisab('today',this)">📅 Aaj<br><span id="hisabTodayLabel">20 May 2025</span></button><button onclick="setHisab('week',this)">📅 Is Hafte<br><span>13 - 19 May</span></button><button onclick="setHisab('month',this)">📅 Is Mahine<br><span>May 2025</span></button></div>
+<div class="dateRow"><div><label>Kab se</label><input type="date" id="fromDate" onchange="render()"></div><div><label>Kab tak</label><input type="date" id="toDate" onchange="render()"></div></div>
+<div class="flexRow"><button class="o small" onclick="setCircle(1,10)">1 se 10</button><button class="o small" onclick="setCircle(11,20)">11 se 20</button><button class="o small" onclick="setCircle(21,31)">21 se 31</button></div>
+<div class="hisabStats" style="margin-top:10px"><div><small>🥛 Kul Sangrah</small><b id="statLtr">0 Ltr</b></div><div><small>₹ Kul Amount</small><b id="statAmt">₹0</b></div><div><small>Kul Hisab</small><b id="statHisab" style="color:#15803d">₹0 ↗</b></div></div>
 <div class="total" id="todayTotal">₹0</div>
-<div id="homeList"></div><button class="o" onclick="printReport('homeList','दूध खरीद रिपोर्ट')">📄 इस रिपोर्ट का PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
+<div id="homeList"></div><button class="o" onclick="printReport('homeList','दूध खरीद रिपोर्ट')">📄 Is Report ka PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp par bhejo</button></div>
 <div style="height:30px"></div>
 </div>
 <div id="kharide" class="hidden card"><h3>⬇️ दूध खरीदें / संग्रह</h3><input id="c1code" placeholder="Code डालो - जैसे 05" inputmode="numeric" oninput="showCustByCode()"><div id="custInfo" style="background:#e0f2fe;border-radius:14px;padding:10px;font-weight:700;text-align:center">Code डालो → नाम यहाँ दिखेगा</div><input type="date" id="d1"><select id="s1"><option>सुबह</option><option>शाम</option></select><input type="text" inputmode="decimal" id="w1" placeholder="वजन (लीटर)" step="0.01" oninput="autoDotWeight('w1');calcRate()"><input type="text" inputmode="decimal" id="f1" placeholder="फैट 4.2" step="0.1" oninput="autoDotFat('f1');calcRate()"><input type="text" inputmode="decimal" id="sn1" placeholder="SNF 10.0 तक" step="0.1" max="10" oninput="autoDotSNF('sn1');calcRate()"><input id="r1" placeholder="रेट अपने आप" readonly><div class="total" id="amt1">रकम: ₹0</div><button class="g" onclick="addMilk()">✅ एंट्री सेव करो</button><button class="o" onclick="makeSlipFromLast()">🧾 इसी की पर्ची बनाओ</button><div id="list1"></div><button class="o" onclick="printReport('list1','दूध खरीद रिपोर्ट')">📄 सिर्फ इसका PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर भेजो</button></div>
@@ -81,11 +86,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div id="slipPage" class="hidden card"><h3>🧾 ग्राहक पर्ची - DUPLICATE SLIP</h3><label>ग्राहक चुनो</label><select id="slipCust" onchange="loadSlipEntries()"></select><label>कौन सी एंट्री की पर्ची?</label><select id="slipEntry"></select><label>दूध का टाइप</label><select id="milkType"><option>C - गाय</option><option>B - भैंस</option></select><button class="g" onclick="makeSlip()">🧾 पर्ची बनाओ</button><div id="slipPrintArea"><div id="slipOut"></div></div><button class="o" onclick="printSlip()">🖨️ पर्ची प्रिंट / PDF</button><button class="w" onclick="shareSlipWA()">🟢 पर्ची WhatsApp पर भेजो</button><button onclick="goHome()">⬅️ वापस</button></div>
 <div id="bill" class="hidden card"><h3>🏷️ बिल - बिश्नोई डेयरी मिल्क</h3><select id="billCust"></select><div class="dateRow"><div><label>कब से</label><input type="date" id="billFrom" onchange="makeBill()"></div><div><label>कब तक</label><input type="date" id="billTo" onchange="makeBill()"></div></div><button class="g" onclick="makeBill()">बिल बनाओ</button><div id="printArea"><div id="billOut"></div></div><button class="o" onclick="printOnly('printArea')">📄 सिर्फ बिल का PDF</button><button class="w" onclick="shareWA()">🟢 WhatsApp पर बिल भेजो</button><button class="w" onclick="shareBillPDF()">📤 PDF Share Karo</button><button onclick="goHome()">⬅️ वापस</button></div>
 <div class="bottom">
-<div class="on" id="b1" onclick="nav('home')"><div class="centerBtn">🏠</div><span>होम</span></div>
-<div id="b2" onclick="nav('beche')"><b>⬆️</b><span>बेचें</span></div>
-<div class="center" id="b3" onclick="nav('kharide')"><div class="centerBtn">🥛</div><span>संग्रह</span></div>
-<div id="b4" onclick="nav('grahak')"><b>👥</b><span>ग्राहक</span></div>
-<div id="b5" onclick="nav('lekha')"><b>🏛️</b><span>लेखा</span></div>
+<div class="on" id="b1" onclick="nav('home')"><b>🏠</b><span>Home</span></div>
+<div id="b2" onclick="nav('beche')"><b>🛒</b><span>Beche</span></div>
+<div class="center" id="b3" onclick="nav('kharide')"><div class="centerBtn">🥛</div><span>Sangrah</span></div>
+<div id="b4" onclick="nav('grahak')"><b>👥</b><span>Grahak</span></div>
+<div id="b5" onclick="nav('lekha')"><b>📖</b><span>Lekha</span></div>
 </div>
 <script>
 function toast(m,c){let t=document.getElementById('toast');t.innerText=m;t.style.background=c=='red'?'#ef4444':'#0f172a';t.style.display='block';setTimeout(()=>{t.style.display='none'},5000)}
@@ -107,6 +112,7 @@ function autoDotSNF(id){let e=document.getElementById(id);let v=e.value.replace(
 function autoDotWeight(id){let e=document.getElementById(id);let v=e.value.replace(/[^0-9.]/g,'');if(v.includes('.')){let p=v.split('.');let a=p[0].slice(0,2);let b=(p[1]||'').slice(0,2);e.value=b?a+'.'+b:a+'.';return}if(v.length==2){let n=parseInt(v);if(n>20){e.value=v[0]+'.'+v[1]}}else if(v.length==3){e.value=v.slice(0,2)+'.'+v[2]}}
 function saveSettings(){db.base=parseFloat(document.getElementById('setBase').value)||37;save();toast('बेस रेट सेव हो गया!')}
 function setCircle(a,b){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');let f=`${y}-${m}-${String(a).padStart(2,'0')}`;let last=new Date(y,now.getMonth()+1,0).getDate();let t=`${y}-${m}-${String(Math.min(b,last)).padStart(2,'0')}`;document.getElementById('fromDate').value=f;document.getElementById('toDate').value=t;render()}
+function setHisab(type,btn){document.querySelectorAll('.hisabTabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0');if(type=='today'){let d=String(now.getDate()).padStart(2,'0');document.getElementById('fromDate').value=`${y}-${m}-${d}`;document.getElementById('toDate').value=`${y}-${m}-${d}`}if(type=='week'){let day=now.getDay()||7;let mon=new Date(now);mon.setDate(now.getDate()-day+1);let sun=new Date(mon);sun.setDate(mon.getDate()+6);document.getElementById('fromDate').value=mon.toISOString().slice(0,10);document.getElementById('toDate').value=sun.toISOString().slice(0,10)}if(type=='month'){document.getElementById('fromDate').value=`${y}-${m}-01`;document.getElementById('toDate').value=`${y}-${m}-${new Date(y,now.getMonth()+1,0).getDate()}`}render()}
 function setBottom(p){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(p=='home')document.getElementById('b1').classList.add('on');if(p=='beche')document.getElementById('b2').classList.add('on');if(p=='grahak')document.getElementById('b4').classList.add('on');if(p=='lekha')document.getElementById('b5').classList.add('on');if(p=='settings'){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'))}if(p=='kharide')document.getElementById('b3').classList.add('on')}
 function nav(p){setBottom(p);if(p=='settings'){showPage('settings');return}['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));window.scrollTo(0,0);render()}
 function showPage(id){if(id=='settings')setBottom('settings');['home','kharide','beche','grahak','lekha'].forEach(x=>document.getElementById(x).classList.add('hidden'));['rateChart','fixedRate','khalPage','reportGrahak','reportKharid','reportPay','bill','settings','slipPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);render()}
@@ -140,6 +146,9 @@ document.getElementById('slipCust').innerHTML=[...db.lene,...db.dene].map(x=>`<o
 let m=db.milk.filter(x=>{if(fd&&x.d<fd)return false;if(td&&x.d>td)return false;return true});
 let tot=m.reduce((a,b)=>a+b.amt,0),lit=m.reduce((a,b)=>a+b.w,0);
 document.getElementById('todayTotal').innerText=`₹${tot.toFixed(2)} • ${lit.toFixed(2)} लीटर (${fd} से ${td})`;
+document.getElementById('statLtr').innerText=lit.toFixed(1)+' Ltr';
+document.getElementById('statAmt').innerText='₹'+tot.toFixed(0);
+document.getElementById('statHisab').innerText='₹'+tot.toFixed(0)+' ↗';
 let tbl=m.length?m.map(x=>{return `<div onclick="printOne('${x.c}','${x.d}',${x.w})" style="background:#fff;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.07);border-left:5px solid #16a34a"><div style="display:flex;justify-content:space-between"><b>👤 ${x.c}</b><span style="background:#e0f2fe;padding:3px 10px;border-radius:999px;font-size:12px">Code: ${getCode(x.c)}</span></div><div style="font-size:13px;color:#64748b;margin:6px 0">📅 ${x.d} • ${x.sh} • 🥛 ${x.w} लीटर</div><div style="font-size:13px">Fat ${x.f} • SNF ${x.s} • Rate ₹${parseFloat(x.r).toFixed(2)}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="color:#0f9d58;font-size:18px">₹${x.amt.toFixed(2)}</b><span><button class="del" style="background:#f59e0b" onclick="event.stopPropagation();editMilk(${db.milk.indexOf(x)})">✏️</button> <button class="del" onclick="event.stopPropagation();delMilk(${db.milk.indexOf(x)})">🗑️</button> <button class="del" style="background:#2563eb" onclick="event.stopPropagation();printOne('${x.c}','${x.d}',${x.w})">🧾</button></span></div></div>`}).join(''):'<p style="text-align:center;color:#888;padding:10px">इस तारीख में कोई एंट्री नहीं</p>';
 document.getElementById('homeList').innerHTML=tbl;
 document.getElementById('list2').innerHTML='<table><tr><th>तारीख</th><th>नाम</th><th>लीटर</th><th>रेट</th><th>रकम</th></tr>'+db.deneList.map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${x.w}</td><td>${x.r}</td><td>${x.amt.toFixed(2)}</td></tr>`).join('')+'</table>';
